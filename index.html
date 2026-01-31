@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summarizer Uncertainty Annotation</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container d-flex justify-content-between align-items-center">
+            <h1 class="h4 mb-0 fw-bold">Data Annotation Platform</h1>
+            <div class="progress-info text-end" style="min-width: 200px;">
+                <div class="small mb-1 fw-medium" id="progress-text">Sentence 0 of 0</div>
+                <div class="progress">
+                    <div id="progress-bar" class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Left Panel: Source Document -->
+        <section class="source-panel" id="source-content">
+            <div class="text-center text-muted py-5">
+                <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                Loading source document...
+            </div>
+        </section>
+
+        <!-- Right Panel: Annotation Card -->
+        <aside class="annotation-panel">
+            <div id="annotation-container">
+                <div class="annotation-card" id="current-card">
+                    <div id="card-content">
+                        <div class="text-center text-muted py-5">
+                            <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                            Fetching next sentence...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Supabase JS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Application Logic -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>

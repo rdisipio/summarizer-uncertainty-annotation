@@ -1,0 +1,164 @@
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --bg-color: #f8f9fa;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.main-container {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    padding: 2rem;
+    gap: 2rem;
+}
+
+/* Left Panel: Source Document */
+.source-panel {
+    flex: 1;
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    padding: 2rem;
+    overflow-y: auto;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 12rem);
+}
+
+/* Right Panel: Annotation Card */
+.annotation-panel {
+    flex: 0 0 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.annotation-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.annotation-card.slide-out {
+    transform: translateX(100px) rotateY(10deg);
+    opacity: 0;
+}
+
+.annotation-card.slide-in {
+    transform: translateX(-100px) rotateY(-10deg);
+    opacity: 0;
+}
+
+.sentence-text {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: #2d3748;
+    margin-bottom: 2rem;
+    font-weight: 500;
+}
+
+.btn-group-custom {
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+}
+
+.btn-custom {
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+}
+
+.btn-supported {
+    background-color: #48bb78;
+    color: white;
+}
+
+.btn-supported:hover {
+    background-color: #38a169;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+}
+
+.btn-needs-edit {
+    background-color: #ed8936;
+    color: white;
+}
+
+.btn-needs-edit:hover {
+    background-color: #dd6b20;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(237, 137, 54, 0.3);
+}
+
+.progress-container {
+    margin-bottom: 1rem;
+}
+
+.progress {
+    height: 8px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.progress-bar {
+    background-color: #fff;
+}
+
+.summary-complete {
+    text-align: center;
+    padding: 3rem;
+}
+
+.summary-complete h2 {
+    color: #2d3748;
+    margin-bottom: 1rem;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e0;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a0aec0;
+}
